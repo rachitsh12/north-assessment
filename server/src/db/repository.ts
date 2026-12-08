@@ -11,11 +11,11 @@ import type {
 type Row = Record<string, SQLInputValue>;
 
 const json = (v: unknown): string => JSON.stringify(v);
-const parse = <T>(v: SQLInputValue, fallback: T): T =>
+const parse = <T>(v: SQLInputValue | undefined, fallback: T): T =>
   typeof v === 'string' ? (JSON.parse(v) as T) : fallback;
-const str = (v: SQLInputValue): string => (v == null ? '' : String(v));
-const strOrNull = (v: SQLInputValue): string | null => (v == null ? null : String(v));
-const numOrNull = (v: SQLInputValue): number | null => (v == null ? null : Number(v));
+const str = (v: SQLInputValue | undefined): string => (v == null ? '' : String(v));
+const strOrNull = (v: SQLInputValue | undefined): string | null => (v == null ? null : String(v));
+const numOrNull = (v: SQLInputValue | undefined): number | null => (v == null ? null : Number(v));
 
 /** Persistence for analyses. All writes for one analysis happen in a single transaction. */
 export class AnalysisRepository {
