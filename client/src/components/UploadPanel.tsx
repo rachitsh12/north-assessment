@@ -27,6 +27,15 @@ function clientWarning(file: File, limits: HealthInfo['limits'] | null): string 
   return null;
 }
 
+function extLabel(name: string): string {
+  return name.includes('.') ? name.slice(name.lastIndexOf('.') + 1).toUpperCase().slice(0, 4) : '?';
+}
+
+function extClass(name: string): string {
+  const e = extLabel(name).toLowerCase();
+  return ['pdf', 'csv', 'txt', 'md'].includes(e) ? e : 'other';
+}
+
 export function UploadPanel({ files, onChange, limits, disabled }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
@@ -50,7 +59,9 @@ export function UploadPanel({ files, onChange, limits, disabled }: Props) {
 
   return (
     <section className="panel">
-      <h2>1. Documents</h2>
+      <h2>
+        <span className="step">1</span> Documents
+      </h2>
       <div
         className={`dropzone ${dragging ? 'dragging' : ''} ${disabled ? 'disabled' : ''}`}
         onDragOver={(e) => {
@@ -64,6 +75,13 @@ export function UploadPanel({ files, onChange, limits, disabled }: Props) {
         tabIndex={0}
         onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && !disabled && input.current?.click()}
       >
+        <span className="drop-icon" aria-hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </span>
         <strong>Drop files here or click to browse</strong>
         <span className="muted">
           {exts.join(', ')} · up to {maxFiles} files
@@ -88,19 +106,24 @@ export function UploadPanel({ files, onChange, limits, disabled }: Props) {
             const warning = clientWarning(f, limits);
             return (
               <li key={`${f.name}-${f.size}`}>
-                <span className="doc-badge">D{i + 1}</span>
-                <span className="file-name" title={f.name}>
-                  {f.name}
+                <span className={`ext ext-${extClass(f.name)}`}>{extLabel(f.name)}</span>
+                <span className="file-meta">
+                  <span className="file-name" title={f.name}>
+                    {f.name}
+                  </span>
+                  <span className="muted small">
+                    D{i + 1} · {formatSize(f.size)}
+                    {warning && <span className="warn-text"> · {warning}</span>}
+                  </span>
                 </span>
-                <span className="muted">{formatSize(f.size)}</span>
-                {warning && <span className="warn-text">{warning}</span>}
                 <button
-                  className="link-button"
+                  className="icon-button"
                   disabled={disabled}
                   onClick={() => onChange(files.filter((_, j) => j !== i))}
                   aria-label={`Remove ${f.name}`}
+                  title="Remove"
                 >
-                  Remove
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
                 </button>
               </li>
             );

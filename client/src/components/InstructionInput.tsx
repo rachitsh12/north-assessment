@@ -17,7 +17,9 @@ export const MAX_INSTRUCTION = 2000;
 export function InstructionInput({ value, onChange, disabled }: Props) {
   return (
     <section className="panel">
-      <h2>2. Analysis instruction</h2>
+      <h2>
+        <span className="step">2</span> Analysis instruction
+      </h2>
       <textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -26,17 +28,15 @@ export function InstructionInput({ value, onChange, disabled }: Props) {
         disabled={disabled}
         placeholder="Describe the analysis you need, e.g. highlight discrepancies in names, addresses and revenue figures."
       />
-      <div className="row space-between">
-        <div className="chips">
-          {EXAMPLES.map((ex) => (
-            <button key={ex} className="chip" disabled={disabled} onClick={() => onChange(ex)}>
-              {ex}
-            </button>
-          ))}
-        </div>
-        <span className="muted small">
-          {value.length}/{MAX_INSTRUCTION}
-        </span>
+      <span className="muted small counter">
+        {value.length}/{MAX_INSTRUCTION}
+      </span>
+      <div className="chips">
+        {EXAMPLES.map((ex) => (
+          <button key={ex} className="chip" disabled={disabled} onClick={() => onChange(ex)}>
+            {ex}
+          </button>
+        ))}
       </div>
     </section>
   );
