@@ -190,7 +190,6 @@ Suggested demo: upload the first three files plus everything in `invalid/` with 
 
 ## AI tool disclosure
 
-> **Candidate: edit this section so it accurately reflects your own work.**
 
 - **Tool used:** Claude Code (Anthropic), as a pair-programming assistant for scaffolding, implementation, tests and documentation.
 - **Decisions I made personally / directed:**
