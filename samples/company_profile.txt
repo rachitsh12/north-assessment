@@ -1,0 +1,15 @@
+Company Profile
+Prepared by: Northwind Trading Limited (SYNTHETIC TEST DATA)
+
+Company Name: Northwind Trading Limited
+Company Registration Number: 09876543
+Registered Address: 14 Harbour Road, Bristol, BS1 4AA
+Director: Priya Sharme
+Licence Number: CCL-448213
+Licence Expiry: 2026-03-31
+Annual Revenue: GBP 980,000
+Employees: 23
+
+Northwind Trading is a wholesale distributor of kitchen equipment serving
+independent restaurants across the South West of England. The company
+operates from a single warehouse and plans to expand storage capacity.

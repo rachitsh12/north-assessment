@@ -74,6 +74,9 @@ export async function runAnalysis(
   await mapWithConcurrency(readable, DOC_CONCURRENCY, async (doc) => {
     const text = texts.get(doc.id)!;
     const plan = chunkText(text, config.maxCharsPerChunk, config.maxChunksPerDoc);
+    if (plan.chunks.length > 1) {
+      doc.notes.push(`Long document: analysed in ${plan.chunks.length} sections; facts were merged within this document.`);
+    }
     if (plan.truncated) {
       doc.truncated = true;
       doc.notes.push(

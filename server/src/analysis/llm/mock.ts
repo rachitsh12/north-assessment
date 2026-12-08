@@ -21,7 +21,15 @@ export class MockProvider implements LLMProvider {
       if (facts.length >= 60) break;
       const csv = /^Row (\d+): (.+)$/.exec(line);
       if (csv) {
-        for (const cell of csv[2]!.split('; ')) {
+        const cells = csv[2]!.split('; ');
+        // Two-column "Field,Value" style CSV: treat each row as one labelled value.
+        if (cells.length === 2) {
+          const field = cells[0]!.slice(cells[0]!.indexOf('=') + 1).trim();
+          const value = cells[1]!.slice(cells[1]!.indexOf('=') + 1).trim();
+          if (field && value) facts.push({ field, value, category: categorise(field, value), sourceQuote: csv[2]! });
+          continue;
+        }
+        for (const cell of cells) {
           const eq = cell.indexOf('=');
           if (eq <= 0) continue;
           const field = cell.slice(0, eq).trim();

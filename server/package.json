@@ -8,7 +8,8 @@
     "start": "node --env-file-if-exists=../.env dist/index.js",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "samples": "tsx scripts/generate-samples.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",

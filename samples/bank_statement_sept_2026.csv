@@ -1,0 +1,8 @@
+Date,Description,Debit,Credit,Balance
+2026-09-01,Opening balance,,,"41,250.00"
+2026-09-03,Customer payment - Harbourside Bistro,,"12,400.00","53,650.00"
+2026-09-05,Supplier - Steelware Imports,"18,900.00",,"34,750.00"
+2026-09-12,Payroll,"21,300.00",,"13,450.00"
+2026-09-18,Customer payment - Old Mill Kitchen,,"9,800.00","23,250.00"
+2026-09-25,Loan repayment - Existing facility,"2,100.00",,"21,150.00"
+2026-09-30,Closing balance,,,"21,150.00"
